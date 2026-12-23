@@ -66,7 +66,7 @@ server.tool(
     "Field shape varies by authType (password, key, credential reference, " +
     "Tailscale, ...) - inspect an existing host via get_ssh_host/list_ssh_hosts " +
     "for a concrete example on your instance before creating a new one.",
-  { host: z.record(z.any()).describe("Host configuration object") },
+  { host: z.record(z.string(), z.any()).describe("Host configuration object") },
   async ({ host }) => run(() => termix.createHost(host))
 );
 
@@ -75,7 +75,7 @@ server.tool(
   "Update an existing SSH host by ID. Pass only the fields to change.",
   {
     id: z.number().int().describe("The SSH host ID"),
-    host: z.record(z.any()).describe("Partial or full host configuration object"),
+    host: z.record(z.string(), z.any()).describe("Partial or full host configuration object"),
   },
   async ({ id, host }) => run(() => termix.updateHost(id, host))
 );
